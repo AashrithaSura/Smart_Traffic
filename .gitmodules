@@ -1,0 +1,3 @@
+[submodule "reference_repo"]
+	path = reference_repo
+	url = https://github.com/mihir-m-gandhi/Adaptive-Traffic-Signal-Timer.git
