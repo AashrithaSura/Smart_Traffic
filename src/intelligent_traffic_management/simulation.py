@@ -423,7 +423,7 @@ class FourWaySimulationRenderer:
         panel = np.zeros((height + 140, width, 3), dtype=np.uint8)
         panel[:] = (18, 18, 18)
         cv2.rectangle(panel, (0, 0), (width, 42), (28, 28, 28), -1)
-        cv2.putText(panel, title, (14, 28), cv2.FONT_HERSHEY_SIMPLEX, 0.72, (255, 255, 255), 2, cv2.LINE_AA)
+        cv2.putText(panel, title, (14, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.82, (255, 255, 255), 2, cv2.LINE_AA)
 
         frame = self._background_frame(width, height)
         signals = snapshot.smart_signals if use_smart else snapshot.traditional_signals
@@ -449,13 +449,13 @@ class FourWaySimulationRenderer:
         if sprite is not None:
             self._overlay_rgba(frame, sprite, *self._scaled_point(self.signal_coords[approach]))
         color = (0, 255, 0) if state.state == "green" else (0, 255, 255) if state.state == "yellow" else (255, 255, 255)
-        cv2.putText(frame, state.label, self._scaled_point(self.timer_coords[approach]), cv2.FONT_HERSHEY_SIMPLEX, 0.5, color, 2, cv2.LINE_AA)
+        cv2.putText(frame, state.label, self._scaled_point(self.timer_coords[approach]), cv2.FONT_HERSHEY_SIMPLEX, 0.72, color, 2, cv2.LINE_AA)
         state_text = "GO" if state.state == "green" else "WAIT" if state.state == "yellow" else "STOP"
         sx, sy = self._scaled_point(self.signal_coords[approach])
-        cv2.putText(frame, state_text, (sx - 6, sy + 46), cv2.FONT_HERSHEY_SIMPLEX, 0.34, color, 1, cv2.LINE_AA)
+        cv2.putText(frame, state_text, (sx - 10, sy + 50), cv2.FONT_HERSHEY_SIMPLEX, 0.46, color, 1, cv2.LINE_AA)
 
     def _draw_count(self, frame, approach: str, value: int) -> None:
-        cv2.putText(frame, str(value), self._scaled_point(self.count_coords[approach]), cv2.FONT_HERSHEY_SIMPLEX, 0.52, (255, 255, 255), 2, cv2.LINE_AA)
+        cv2.putText(frame, str(value), self._scaled_point(self.count_coords[approach]), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (255, 255, 255), 2, cv2.LINE_AA)
 
     def _draw_footer(self, panel, snapshot: SimulationSnapshot, use_smart: bool, processed: int) -> None:
         y0 = panel.shape[0] - 98
@@ -476,8 +476,8 @@ class FourWaySimulationRenderer:
             lines.append("Traditional controller cycles through four signals with fixed timing.")
         y = y0 + 22
         for line in lines:
-            cv2.putText(panel, line, (16, y), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (235, 235, 235), 1, cv2.LINE_AA)
-            y += 19
+            cv2.putText(panel, line, (16, y), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (235, 235, 235), 1, cv2.LINE_AA)
+            y += 23
 
     def _background_frame(self, width: int, height: int):
         if cv2 is None:
