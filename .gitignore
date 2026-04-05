@@ -1,0 +1,6 @@
+# Ignore media and large files
+media/
+*.mp4
+*.avi
+*.mov
+*.mkv
